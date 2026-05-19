@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Luis — Diseño Floral & Eventos</title>
+  <meta name="description" content="Diseño floral con intención. Desde ramos únicos hasta la decoración completa de tu boda — planificado al milímetro, ejecutado con alma." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --green-dark:   #2C3E2D;
+      --green-mid:    #3d5c3e;
+      --green-soft:   #6B7B6C;
+      --gold:         #C8A96E;
+      --gold-light:   #dfc08a;
+      --cream:        #F7F4EF;
+      --cream-dark:   #EDE9E2;
+      --white:        #FFFFFF;
+      --ink:          #1A1A1A;
+      --ink-soft:     #4A4A4A;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --radius:       8px;
+      --transition:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,169,110,0.35);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(247,244,239,0.5);
+    }
+    .btn-outline-light:hover {
+      background: rgba(247,244,239,0.1);
+      border-color: var(--cream);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(26,26,26,0.35);
+    }
+    .btn-outline-dark:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(44, 62, 45, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.8);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--ink) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+    .nav-cta:hover {
+      background: var(--gold-light) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--cream);
+      transition: var(--transition);
+    }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--green-dark);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+      transition: color var(--transition);
+    }
+    .nav-mobile a:hover { color: var(--gold); }
+    .nav-mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      font-size: 2rem;
+      color: var(--cream);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ============================================================
+       01 · HERO SECTION
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--green-dark);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(26,26,26,0.72) 0%, rgba(26,26,26,0.25) 55%, rgba(26,26,26,0.1) 100%),
+        /* Placeholder — reemplaza este color por tu imagen con: url('tu-foto-hero.jpg') center/cover no-repeat */
+        linear-gradient(135deg, #2C3E2D 0%, #1a2e1b 40%, #3d5c3e 70%, #2c4a2e 100%);
+    }
+
+    /* Patrón botánico SVG como textura de fondo */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='rgba(200,169,110,0.06)' stroke-width='1'%3E%3Cellipse cx='40' cy='40' rx='15' ry='25' transform='rotate(30 40 40)'/%3E%3Cellipse cx='40' cy='40' rx='15' ry='25' transform='rotate(90 40 40)'/%3E%3Cellipse cx='40' cy='40' rx='15' ry='25' transform='rotate(150 40 40)'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 7rem;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-tag-line {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-tag span {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--cream);
+      max-width: 720px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem 0;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.7s forwards;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(247,244,239,0.78);
+      max-width: 460px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.1s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+      cursor: pointer;
+      color: rgba(247,244,239,0.5);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, rgba(200,169,110,0.6));
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* Elemento decorativo — pétalo SVG grande */
+    .hero-deco {
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 500px;
+      height: 500px;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       02 · TRUST BAR
+    ============================================================ */
+    .trust-bar {
+      background: var(--green-dark);
+      border-top: 1px solid rgba(200,169,110,0.2);
+      padding: 1.5rem 2rem;
+    }
+
+    .trust-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.5rem 3rem;
+      position: relative;
+    }
+
+    .trust-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 28px;
+      width: 1px;
+      background: rgba(200,169,110,0.25);
+    }
+
+    .trust-number {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .trust-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.55);
+      margin-top: 0.3rem;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       03 · VALUE PROPOSITION / MANIFIESTO
+    ============================================================ */
+    .manifesto {
+      background: var(--cream);
+      padding: 8rem 2rem;
+      overflow: hidden;
+    }
+
+    .manifesto-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .manifesto-text {}
+
+    .manifesto-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .manifesto-h2 em {
+      font-style: italic;
+      color: var(--green-dark);
+    }
+
+    .manifesto-p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+    }
+
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--green-soft);
+      border-left: 2px solid var(--gold);
+      padding-left: 1.2rem;
+      margin-top: 2rem;
+      line-height: 1.6;
+    }
+
+    .manifesto-image-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 24px 24px 60px rgba(44,62,45,0.18);
+    }
+
+    .manifesto-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border: 1px solid rgba(200,169,110,0.3);
+      border-radius: var(--radius);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Placeholder imagen — reemplazar por <img src="tu-foto.jpg"> */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #3d5c3e 0%, #2C3E2D 50%, #1a2e1b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: rgba(247,244,239,0.35);
+      letter-spacing: 0.1em;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .manifesto-image-deco {
+      position: absolute;
+      bottom: -30px;
+      left: -30px;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: var(--radius);
+      z-index: -1;
+    }
+
+    /* ============================================================
+       04 · SERVICES SECTION
+    ============================================================ */
+    .services {
+      background: var(--white);
+      padding: 8rem 2rem;
+    }
+
+    .services-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+
+    .services-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .services-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink-soft);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(44,62,45,0.15);
+    }
+
+    .service-card.featured {
+      transform: translateY(-16px);
+      box-shadow: 0 16px 40px rgba(44,62,45,0.14);
+      border: 1px solid rgba(200,169,110,0.35);
+    }
+
+    .service-card.featured:hover {
+      transform: translateY(-22px);
+      box-shadow: 0 28px 60px rgba(44,62,45,0.2);
+    }
+
+    .service-card-img {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .service-card-img .img-placeholder {
+      font-size: 0.9rem;
+    }
+
+    .service-card-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(26,26,26,0.4), transparent);
+    }
+
+    .service-card-body {
+      padding: 1.8rem;
+    }
+
+    .service-card-body .eyebrow {
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.9rem;
+    }
+
+    .service-p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      margin-bottom: 1.6rem;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--green-dark);
+      transition: gap var(--transition), color var(--transition);
+    }
+    .service-link:hover {
+      gap: 0.8rem;
+      color: var(--gold);
+    }
+
+    .service-link svg {
+      transition: transform var(--transition);
+    }
+    .service-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+      z-index: 3;
+    }
+
+    /* ============================================================
+       05 · PROCESS SECTION
+    ============================================================ */
+    .process {
+      background: var(--green-dark);
+      padding: 8rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,110,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .process-header {
+      max-width: 1200px;
+      margin: 0 auto 5rem;
+      text-align: center;
+    }
+
+    .process-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .process-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(247,244,239,0.55);
+      max-width: 440px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .process-steps {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    /* Línea conectora */
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.8rem;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,169,110,0.35), rgba(200,169,110,0.35), transparent);
+    }
+
+    .process-step {
+      padding: 0 2rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .step-num-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,169,110,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--gold);
+      background: rgba(200,169,110,0.06);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Gran numeral de fondo */
+    .step-bg-num {
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 300;
+      color: rgba(247,244,239,0.04);
+      position: absolute;
+      top: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+
+    .step-p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(247,244,239,0.55);
+    }
+
+    .process-cta {
+      max-width: 1200px;
+      margin: 4rem auto 0;
+      text-align: center;
+    }
+
+    /* ============================================================
+       06 · GALLERY SECTION
+    ============================================================ */
+    .gallery {
+      background: var(--white);
+      padding: 8rem 2rem;
+    }
+
+    .gallery-header {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .gallery-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .gallery-filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: none;
+      border: 1px solid rgba(26,26,26,0.2);
+      padding: 0.45rem 1rem;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      color: var(--cream);
+    }
+
+    .gallery-mosaic {
+      max-width: 1200px;
+      margin: 0 auto;
+      columns: 4;
+      column-gap: 1rem;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:nth-child(3n+1) { aspect-ratio: 3/4; }
+    .gallery-item:nth-child(3n+2) { aspect-ratio: 4/5; }
+    .gallery-item:nth-child(3n+3) { aspect-ratio: 1/1; }
+
+    .gallery-item .img-placeholder {
+      font-size: 0.8rem;
+      min-height: 180px;
+    }
+
+    /* Paletas de color alternativas para los placeholders */
+    .gallery-item:nth-child(1) .img-placeholder { background: linear-gradient(145deg, #4a6741, #2c3e2d); }
+    .gallery-item:nth-child(2) .img-placeholder { background: linear-gradient(145deg, #8b4a6e, #5c2d47); }
+    .gallery-item:nth-child(3) .img-placeholder { background: linear-gradient(145deg, #c8a96e, #9e7a42); }
+    .gallery-item:nth-child(4) .img-placeholder { background: linear-gradient(145deg, #6b8e7a, #3d5c4a); }
+    .gallery-item:nth-child(5) .img-placeholder { background: linear-gradient(145deg, #d4a0b0, #a06080); }
+    .gallery-item:nth-child(6) .img-placeholder { background: linear-gradient(145deg, #7a9e6b, #4a6741); }
+    .gallery-item:nth-child(7) .img-placeholder { background: linear-gradient(145deg, #b8906e, #8c5e3c); }
+    .gallery-item:nth-child(8) .img-placeholder { background: linear-gradient(145deg, #5c7a8e, #3d5c6b); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,26,0);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+      transition: background var(--transition);
+    }
+
+    .gallery-item-overlay span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .gallery-item:hover .gallery-item-overlay {
+      background: rgba(26,26,26,0.5);
+    }
+
+    .gallery-item:hover .gallery-item-overlay span {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-footer {
+      max-width: 1200px;
+      margin: 2.5rem auto 0;
+      text-align: center;
+    }
+
+    /* ============================================================
+       07 · TESTIMONIALS
+    ============================================================ */
+    .testimonials {
+      background: var(--cream);
+      padding: 8rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials::before {
+      content: '❝';
+      position: absolute;
+      top: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: 18rem;
+      line-height: 1;
+      color: rgba(44,62,45,0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .testimonials-header {
+      max-width: 800px;
+      margin: 0 auto 4rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonials-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .testimonials-slider {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-item {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .testimonial-item.active { display: block; }
+
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-soft);
+    }
+
+    .testimonial-author strong {
+      color: var(--green-dark);
+      display: block;
+      font-size: 0.88rem;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.2rem;
+      font-weight: 500;
+    }
+
+    .testimonials-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 3rem;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(44,62,45,0.2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dot.active {
+      background: var(--gold);
+      width: 20px;
+      border-radius: 3px;
+    }
+
+    /* ============================================================
+       08 · CTA BANNER
+    ============================================================ */
+    .cta-banner {
+      background: var(--green-dark);
+      padding: 7rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='rgba(200,169,110,0.08)' stroke-width='1'%3E%3Cpath d='M30 5 Q45 20 30 35 Q15 20 30 5Z'/%3E%3Cpath d='M30 25 Q45 40 30 55 Q15 40 30 25Z'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .cta-banner-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .cta-banner-p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(247,244,239,0.65);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-trust-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: rgba(247,244,239,0.45);
+      letter-spacing: 0.05em;
+    }
+
+    .cta-trust-item svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       09 · CONTACT SECTION
+    ============================================================ */
+    .contact {
+      background: var(--white);
+      padding: 8rem 2rem;
+    }
+
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-form-side {}
+
+    .contact-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-p {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 2rem;
+    }
+
+    .form-field {
+      margin-bottom: 2.2rem;
+      position: relative;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-soft);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(26,26,26,0.2);
+      padding: 0.6rem 0;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color var(--transition);
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: rgba(26,26,26,0.3);
+    }
+
+    .form-select {
+      cursor: pointer;
+      color: rgba(26,26,26,0.55);
+    }
+
+    .form-select:valid { color: var(--ink); }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: var(--green-dark);
+      color: var(--cream);
+      border: none;
+      border-radius: 2px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .form-submit:hover {
+      background: var(--green-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(44,62,45,0.3);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+      background: var(--cream);
+      border-radius: var(--radius);
+    }
+
+    .form-success svg { color: var(--gold); margin: 0 auto 1rem; }
+
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 0.7rem;
+    }
+
+    .form-success p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .contact-info-side {
+      padding-top: 0.5rem;
+    }
+
+    .contact-info-img {
+      aspect-ratio: 3/4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      box-shadow: 16px 16px 40px rgba(44,62,45,0.12);
+    }
+
+    .contact-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .contact-info-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green-dark);
+    }
+
+    .contact-info-text strong {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-info-text span {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       10 · FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--green-dark);
+      padding: 5rem 2rem 2rem;
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .footer-brand .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(247,244,239,0.45);
+      line-height: 1.7;
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(247,244,239,0.55);
+      transition: color var(--transition);
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .footer-social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,169,110,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(247,244,239,0.55);
+      transition: var(--transition);
+    }
+
+    .footer-social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(200,169,110,0.08);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(247,244,239,0.3);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-legal a {
+      font-size: 0.72rem;
+      color: rgba(247,244,239,0.3);
+      transition: color var(--transition);
+    }
+
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* SVG decorativo footer */
+    .footer-deco-svg {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 3rem;
+      opacity: 0.2;
+    }
+
+    /* ============================================================
+       KEYFRAMES
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.6; }
+      50%       { transform: scaleY(0.6); opacity: 1; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .service-card.featured { transform: none; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+      .process-step { margin-bottom: 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .gallery-mosaic { columns: 3; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-content { padding: 0 1.5rem 5rem; }
+      .hero-scroll { display: none; }
+
+      .manifesto-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .manifesto-image-wrap { aspect-ratio: 4/3; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .process-steps { grid-template-columns: 1fr; }
+
+      .gallery-mosaic { columns: 2; }
+
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-info-img { aspect-ratio: 16/9; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+
+      .trust-item { padding: 0.5rem 1.5rem; }
+      .trust-item:not(:last-child)::after { display: none; }
+
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-mosaic { columns: 1; }
+      .gallery-item { aspect-ratio: 4/3 !important; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="nav" id="mainNav">
+    <a href="#" class="nav-logo">Pedro Luis<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contacto" class="nav-cta">Reservar consulta</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div class="nav-mobile" id="mobileMenu">
+    <button class="nav-mobile-close" onclick="toggleMenu()">✕</button>
+    <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+    <a href="#proceso" onclick="toggleMenu()">Proceso</a>
+    <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+    <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  </div>
+
+
+  <!-- ============================================================
+       01 · HERO
+  ============================================================ -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+
+    <!-- Pétalo decorativo SVG -->
+    <svg class="hero-deco" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="200" rx="120" ry="180" fill="none" stroke="white" stroke-width="1" transform="rotate(0 200 200)"/>
+      <ellipse cx="200" cy="200" rx="120" ry="180" fill="none" stroke="white" stroke-width="1" transform="rotate(60 200 200)"/>
+      <ellipse cx="200" cy="200" rx="120" ry="180" fill="none" stroke="white" stroke-width="1" transform="rotate(120 200 200)"/>
+      <circle cx="200" cy="200" r="8" fill="none" stroke="white" stroke-width="1"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="hero-tag-line"></span>
+        <span>Diseño Floral · Eventos · Arte Botánico</span>
+      </div>
+
+      <h1 class="hero-h1">
+        Cada flor tiene<br>
+        algo que decir.<br>
+        <em>Yo me encargo<br>de que lo diga bien.</em>
+      </h1>
+
+      <div class="hero-divider"></div>
+
+      <p class="hero-sub">
+        Diseño floral con intención. Desde ramos únicos hasta la decoración completa de tu boda — planificado al milímetro, ejecutado con alma.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-gold">
+          Cuéntame tu proyecto
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#portfolio" class="btn btn-outline-light">Ver mi trabajo ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth'})">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       02 · TRUST BAR
+  ============================================================ -->
+  <div class="trust-bar" id="trust">
+    <div class="trust-bar-inner">
+      <div class="trust-item reveal">
+        <span class="trust-number">+150</span>
+        <span class="trust-label">Bodas diseñadas</span>
+      </div>
+      <div class="trust-item reveal reveal-delay-1">
+        <span class="trust-number">12</span>
+        <span class="trust-label">Años de experiencia</span>
+      </div>
+      <div class="trust-item reveal reveal-delay-2">
+        <span class="trust-number">100%</span>
+        <span class="trust-label">Gestión integral incluida</span>
+      </div>
+      <div class="trust-item reveal reveal-delay-3">
+        <span class="trust-number">24h</span>
+        <span class="trust-label">Tiempo de respuesta</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       03 · MANIFIESTO / VALUE PROPOSITION
+  ============================================================ -->
+  <section class="manifesto" id="nosotros">
+    <div class="manifesto-inner">
+      <div class="manifesto-text">
+        <p class="section-label reveal">Nuestra filosofía</p>
+        <h2 class="manifesto-h2 reveal reveal-delay-1">
+          Diseñar con flores<br>
+          no es decorar.<br>
+          <em>Es tomar decisiones.</em>
+        </h2>
+        <p class="manifesto-p reveal reveal-delay-2">
+          Cada encargo empieza mucho antes de tocar una flor. Empieza con escucharte. Con entender qué quieres transmitir, qué espacio tenemos, qué historia necesita contarse.
+        </p>
+        <p class="manifesto-p reveal reveal-delay-2">
+          La teoría del color, la composición, el ritmo visual — todo tiene una razón de ser. El resultado es un diseño que no solo es bonito: es correcto.
+        </p>
+        <blockquote class="manifesto-quote reveal reveal-delay-3">
+          "No vendo flores. Diseño experiencias que se recuerdan."
+        </blockquote>
+        <div style="margin-top: 2.5rem;" class="reveal reveal-delay-4">
+          <a href="#servicios" class="btn btn-outline-dark">
+            Conoce mis servicios
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="manifesto-image-wrap reveal reveal-delay-2">
+        <!-- REEMPLAZA POR: <img src="tu-foto-artesania.jpg" alt="Florista trabajando" /> -->
+        <div class="img-placeholder">
+          📷 Tu foto<br>aquí<br><br>
+          <small style="opacity:0.6">Recomendado:<br>manos trabajando flores<br>detalle artesanal</small>
+        </div>
+        <div class="manifesto-image-deco"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       04 · SERVICES
+  ============================================================ -->
+  <section class="services" id="servicios">
+    <div class="services-header">
+      <p class="section-label reveal">Lo que ofrezco</p>
+      <h2 class="services-h2 reveal reveal-delay-1">Para cada momento,<br>una respuesta floral exacta</h2>
+      <p class="services-sub reveal reveal-delay-2">Tres servicios distintos, un mismo nivel de exigencia y cuidado.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Tarjeta 1: Diseño Floral -->
+      <div class="service-card reveal">
+        <div class="service-card-img">
+          <!-- REEMPLAZA POR: <img src="foto-arreglo.jpg" alt="Diseño floral" /> -->
+          <div class="img-placeholder" style="background: linear-gradient(160deg,#4a7a4e,#2C3E2D);">
+            📷 Foto de ramo<br>o arreglo
+          </div>
+        </div>
+        <div class="service-card-body">
+          <span class="eyebrow">Para ti · Para regalar · Para decorar</span>
+          <h3 class="service-h3">Ramos y arreglos que tienen algo que decir</h3>
+          <p class="service-p">Trabajo la selección botánica, la paleta de color y la composición para que cada pieza sea única. No hay dos iguales, porque no hay dos momentos iguales.</p>
+          <a href="#contacto" class="service-link">
+            Pedir mi arreglo personalizado
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Bodas (FEATURED) -->
+      <div class="service-card featured reveal reveal-delay-1">
+        <div class="featured-badge">Servicio completo</div>
+        <div class="service-card-img">
+          <!-- REEMPLAZA POR: <img src="foto-boda.jpg" alt="Decoración boda" /> -->
+          <div class="img-placeholder" style="background: linear-gradient(160deg,#8b6a4a,#5c3d2d);">
+            📷 Foto de<br>decoración boda
+          </div>
+        </div>
+        <div class="service-card-body">
+          <span class="eyebrow">Gestión integral · Desde la primera reunión</span>
+          <h3 class="service-h3">Tu boda, pensada hasta el último pétalo</h3>
+          <p class="service-p">Me encargo de todo: paleta, diseño del espacio, altares, mesas, photocalls. Y el día de, estoy ahí. Desde la primera reunión hasta el desmontaje.</p>
+          <a href="#contacto" class="service-link">
+            Reservar consulta de bodas
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Corporativo -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-card-img">
+          <!-- REEMPLAZA POR: <img src="foto-corporativo.jpg" alt="Eventos corporativos" /> -->
+          <div class="img-placeholder" style="background: linear-gradient(160deg,#4a5c7a,#2d3d5c);">
+            📷 Foto evento<br>corporativo o especial
+          </div>
+        </div>
+        <div class="service-card-body">
+          <span class="eyebrow">Empresas · Celebraciones · Homenajes</span>
+          <h3 class="service-h3">Flores para cada momento de la vida</h3>
+          <p class="service-p">Cumpleaños, actos corporativos, inauguraciones y homenajes florales funerarios. Cada ocasión merece una respuesta visual a su altura.</p>
+          <a href="#contacto" class="service-link">
+            Consultar disponibilidad
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       05 · PROCESS
+  ============================================================ -->
+  <section class="process" id="proceso">
+    <div class="process-header">
+      <p class="section-label reveal" style="color: var(--gold);">Cómo trabajamos</p>
+      <h2 class="process-h2 reveal reveal-delay-1">Así es como trabajamos juntos</h2>
+      <p class="process-sub reveal reveal-delay-2">Un proceso pensado para que tú solo tengas que disfrutarlo.</p>
+    </div>
+
+    <div class="process-steps">
+
+      <div class="process-step reveal">
+        <div class="step-bg-num">01</div>
+        <div class="step-num-wrap">
+          <div class="step-num">01</div>
+        </div>
+        <h3 class="step-title">La conversación</h3>
+        <p class="step-p">Todo empieza con escucharte. Me cuentas qué necesitas, qué sientes, qué esperas. Sin formularios fríos — una conversación real.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-bg-num">02</div>
+        <div class="step-num-wrap">
+          <div class="step-num">02</div>
+        </div>
+        <h3 class="step-title">La propuesta</h3>
+        <p class="step-p">Diseño una propuesta visual: paleta, referencias, materiales y presupuesto detallado. Sabes exactamente qué vas a recibir.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-bg-num">03</div>
+        <div class="step-num-wrap">
+          <div class="step-num">03</div>
+        </div>
+        <h3 class="step-title">El diseño</h3>
+        <p class="step-p">Trabajo las piezas con la selección botánica acordada. Control de calidad, frescura y composición cuidados al máximo.</p>
+      </div>
+
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-bg-num">04</div>
+        <div class="step-num-wrap">
+          <div class="step-num">04</div>
+        </div>
+        <h3 class="step-title">Entrega y montaje</h3>
+        <p class="step-p">Entrego o monto in situ según el encargo. En eventos grandes, coordino el equipo y superviso hasta el último detalle.</p>
+      </div>
+
+    </div>
+
+    <div class="process-cta reveal" style="margin-top: 4rem;">
+      <a href="#contacto" class="btn btn-gold">
+        Empezar mi proyecto
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       06 · GALLERY / PORTFOLIO
+  ============================================================ -->
+  <section class="gallery" id="portfolio">
+    <div class="gallery-header">
+      <div>
+        <p class="section-label reveal">Portfolio</p>
+        <h2 class="gallery-h2 reveal reveal-delay-1">El trabajo habla</h2>
+      </div>
+      <div class="gallery-filters reveal reveal-delay-2">
+        <button class="filter-btn active" onclick="filterGallery(this, 'todos')">Todos</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'bodas')">Bodas</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'arreglos')">Arreglos</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'eventos')">Eventos</button>
+        <button class="filter-btn" onclick="filterGallery(this, 'corporativo')">Corporativo</button>
+      </div>
+    </div>
+
+    <div class="gallery-mosaic">
+      <!-- REEMPLAZA cada .img-placeholder por <img src="tu-foto.jpg" alt="descripción"> -->
+      <div class="gallery-item" data-cat="bodas">
+        <div class="img-placeholder">📷 Foto boda<br><small>altar nupcial</small></div>
+        <div class="gallery-item-overlay"><span>Boda · Palacio de Congresos</span></div>
+      </div>
+      <div class="gallery-item" data-cat="arreglos">
+        <div class="img-placeholder">📷 Foto<br>arreglo</div>
+        <div class="gallery-item-overlay"><span>Arreglo · Encargo privado</span></div>
+      </div>
+      <div class="gallery-item" data-cat="corporativo">
+        <div class="img-placeholder">📷 Foto<br>corporativo</div>
+        <div class="gallery-item-overlay"><span>Corporativo · Inauguración</span></div>
+      </div>
+      <div class="gallery-item" data-cat="bodas">
+        <div class="img-placeholder">📷 Foto boda<br><small>centro mesa</small></div>
+        <div class="gallery-item-overlay"><span>Boda · Hacienda rural</span></div>
+      </div>
+      <div class="gallery-item" data-cat="eventos">
+        <div class="img-placeholder">📷 Foto<br>evento</div>
+        <div class="gallery-item-overlay"><span>Evento · Aniversario</span></div>
+      </div>
+      <div class="gallery-item" data-cat="arreglos">
+        <div class="img-placeholder">📷 Foto<br>ramo</div>
+        <div class="gallery-item-overlay"><span>Arreglo · Regalo especial</span></div>
+      </div>
+      <div class="gallery-item" data-cat="bodas">
+        <div class="img-placeholder">📷 Foto boda<br><small>photocall</small></div>
+        <div class="gallery-item-overlay"><span>Boda · Photocall floral</span></div>
+      </div>
+      <div class="gallery-item" data-cat="corporativo">
+        <div class="img-placeholder">📷 Foto<br>corporativo</div>
+        <div class="gallery-item-overlay"><span>Corporativo · Presentación</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-footer reveal">
+      <a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener" class="btn btn-outline-dark" style="margin-top:2rem;">
+        Ver portfolio completo
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       07 · TESTIMONIALS
+  ============================================================ -->
+  <section class="testimonials">
+    <div class="testimonials-header">
+      <p class="section-label reveal">Testimonios</p>
+      <h2 class="testimonials-h2 reveal reveal-delay-1">Lo que dicen quienes ya confiaron</h2>
+    </div>
+
+    <div class="testimonials-slider reveal reveal-delay-2">
+
+      <div class="testimonial-item active">
+        <p class="testimonial-quote">
+          "Hablar con ella fue diferente desde el primer momento. Tenía claro el estilo que queríamos pero no sabíamos cómo plasmarlo. Lo entendió enseguida y el resultado superó todo lo que habíamos imaginado. El día de la boda, ni nos preocupamos — todo estaba perfecto."
+        </p>
+        <div class="testimonial-author">
+          <strong>Laura y Marcos</strong>
+          Boda en Hacienda El Olivar · 2024
+        </div>
+      </div>
+
+      <div class="testimonial-item">
+        <p class="testimonial-quote">
+          "Para la inauguración de nuestra nueva sede necesitábamos algo que dijera quiénes somos sin palabras. El diseño floral encajó a la perfección con nuestra identidad de marca. Profesionalidad y criterio estético en igual medida."
+        </p>
+        <div class="testimonial-author">
+          <strong>Departamento de Comunicación</strong>
+          Empresa del sector tecnológico · Madrid, 2024
+        </div>
+      </div>
+
+      <div class="testimonial-item">
+        <p class="testimonial-quote">
+          "Pedí un ramo para el cumpleaños de mi madre con una sola referencia de color. Lo que llegó era una obra de arte. Es la última vez que compro flores en cualquier otro sitio."
+        </p>
+        <div class="testimonial-author">
+          <strong>Sofía R.</strong>
+          Cliente habitual desde 2021
+        </div>
+      </div>
+
+    </div>
+
+    <div class="testimonials-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       08 · CTA BANNER
+  ============================================================ -->
+  <section class="cta-banner">
+    <div class="cta-banner-inner">
+      <p class="section-label reveal" style="color: var(--gold); text-align: center;">Hablemos</p>
+      <h2 class="cta-banner-h2 reveal reveal-delay-1">¿Tienes un proyecto entre manos?</h2>
+      <p class="cta-banner-p reveal reveal-delay-2">
+        Cuéntamelo. Sin compromiso. La primera conversación es mía — y de ella siempre sale algo interesante.
+      </p>
+      <div class="reveal reveal-delay-3">
+        <a href="#contacto" class="btn btn-gold" style="font-size: 0.9rem; padding: 1rem 2.5rem;">
+          Reservar consulta gratuita
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="cta-trust-line reveal reveal-delay-4">
+        <span class="cta-trust-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Sin compromiso
+        </span>
+        <span class="cta-trust-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Respondo en menos de 24h
+        </span>
+        <span class="cta-trust-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Primera consulta gratuita
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       09 · CONTACT FORM
+  ============================================================ -->
+  <section class="contact" id="contacto">
+    <div class="contact-inner">
+
+      <!-- Formulario -->
+      <div class="contact-form-side">
+        <p class="section-label reveal">Contacto</p>
+        <h2 class="contact-h2 reveal reveal-delay-1">Cuéntame tu proyecto</h2>
+        <p class="contact-p reveal reveal-delay-2">
+          Rellena el formulario con lo que necesites. Cuanto más me cuentes, mejor podré preparar nuestra primera conversación.
+        </p>
+
+        <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+          <div class="form-grid">
+            <div class="form-field reveal reveal-delay-1">
+              <label class="form-label" for="nombre">Nombre</label>
+              <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required />
+            </div>
+            <div class="form-field reveal reveal-delay-2">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="tu@email.com" required />
+            </div>
+            <div class="form-field full reveal reveal-delay-2">
+              <label class="form-label" for="tipo">Tipo de proyecto</label>
+              <select class="form-select" id="tipo" name="tipo" required>
+                <option value="" disabled selected>¿Para qué necesitas flores?</option>
+                <option value="ramo">Ramo o arreglo</option>
+                <option value="boda">Boda o gran evento</option>
+                <option value="corporativo">Evento corporativo</option>
+                <option value="ocasion">Ocasión especial</option>
+                <option value="funerario">Arte floral funerario</option>
+              </select>
+            </div>
+            <div class="form-field reveal reveal-delay-3">
+              <label class="form-label" for="fecha">Fecha aproximada</label>
+              <input class="form-input" type="date" id="fecha" name="fecha" />
+            </div>
+            <div class="form-field reveal reveal-delay-3">
+              <label class="form-label" for="telefono">Teléfono (opcional)</label>
+              <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" />
+            </div>
+            <div class="form-field full reveal reveal-delay-4">
+              <label class="form-label" for="mensaje">Cuéntame más</label>
+              <textarea class="form-textarea" id="mensaje" name="mensaje" rows="4"
+                placeholder="Comparte referencias, colores, el ambiente que buscas... Cualquier detalle ayuda."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="form-submit reveal">
+            Enviar mi consulta
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+
+        <!-- Mensaje de éxito -->
+        <div class="form-success" id="formSuccess">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <h3>Mensaje recibido</h3>
+          <p>Perfecto. Te escribiré antes de 24 horas.<br>Mientras tanto, puedes ver más trabajo en <a href="https://instagram.com/TU_USUARIO" style="color: var(--green-dark); font-weight:500;">@TU_USUARIO</a>.</p>
+        </div>
+      </div>
+
+      <!-- Info lateral -->
+      <div class="contact-info-side reveal reveal-delay-2">
+        <div class="contact-info-img">
+          <!-- REEMPLAZA POR: <img src="foto-taller.jpg" alt="Taller floral"> -->
+          <div class="img-placeholder" style="background: linear-gradient(160deg,#4a6741,#2C3E2D);">
+            📷 Foto de<br>tu taller o estudio
+          </div>
+        </div>
+
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.09a16 16 0 0 0 6 6l.72-.72a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Teléfono</strong>
+              <span>+34 600 000 000</span>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Email</strong>
+              <span>hola@tu-floreria.com</span>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Instagram</strong>
+              <span>@TU_USUARIO</span>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <strong>Localización</strong>
+              <span>Tu ciudad · Disponibilidad nacional</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       10 · FOOTER
+  ============================================================ -->
+  <footer class="footer">
+
+    <!-- Motivo botánico SVG decorativo -->
+    <div class="footer-deco-svg">
+      <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="20" x2="45" y2="20" stroke="#C8A96E" stroke-width="0.8"/>
+        <path d="M50 20 Q55 10 60 20 Q65 30 70 20" stroke="#C8A96E" stroke-width="0.8" fill="none"/>
+        <line x1="75" y1="20" x2="120" y2="20" stroke="#C8A96E" stroke-width="0.8"/>
+        <circle cx="60" cy="20" r="2" fill="#C8A96E" fill-opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">Pedro Luis<span>.</span></span>
+        <p class="footer-tagline">
+          Diseño floral con intención. Arte botánico al servicio de los momentos que importan.
+        </p>
+        <div class="footer-social" style="margin-top: 1.5rem;">
+          <a href="#" class="footer-social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 20l4-9"/><path d="M10.7 14c.437 1.263 1.43 2 2.7 2a4.5 4.5 0 0 0 0-9h-1a4.5 4.5 0 0 0-4.162 6.233"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Diseño floral</a></li>
+          <li><a href="#servicios">Bodas y eventos</a></li>
+          <li><a href="#servicios">Corporativo</a></li>
+          <li><a href="#servicios">Ocasiones especiales</a></li>
+          <li><a href="#servicios">Arte floral funerario</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Navegación</h4>
+        <ul>
+          <li><a href="#nosotros">Filosofía</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contacto directo</h4>
+        <ul>
+          <li><a href="tel:+34600000000">+34 600 000 000</a></li>
+          <li><a href="mailto:hola@tu-floreria.com">hola@tu-floreria.com</a></li>
+          <li><a href="https://instagram.com/TU_USUARIO">@TU_USUARIO</a></li>
+          <li><a href="#contacto">Reservar consulta gratuita</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Pedro Luis. Diseño con intención.</p>
+      <ul class="footer-legal">
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Aviso legal</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── Nav sticky ──────────────────────────────────────────────
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Menú móvil ──────────────────────────────────────────────
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    // ── Scroll reveal ────────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Testimonials slider ──────────────────────────────────────
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.testimonial-item');
+    const dots   = document.querySelectorAll('.dot');
+
+    function goToSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = n;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    // Auto-advance cada 5 segundos
+    setInterval(() => {
+      goToSlide((currentSlide + 1) % slides.length);
+    }, 5000);
+
+    // ── Gallery filter ───────────────────────────────────────────
+    function filterGallery(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        const show = cat === 'todos' || item.dataset.cat === cat;
+        item.style.opacity = '0';
+        item.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          item.style.display = show ? 'block' : 'none';
+          if (show) {
+            requestAnimationFrame(() => {
+              item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            });
+          }
+        }, 200);
+      });
+    }
+
+    // ── Contact form ─────────────────────────────────────────────
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+
+      // Validación básica
+      const nombre = document.getElementById('nombre').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const tipo   = document.getElementById('tipo').value;
+
+      if (!nombre || !email || !tipo) {
+        const emptyField = !nombre
+          ? document.getElementById('nombre')
+          : !email
+            ? document.getElementById('email')
+            : document.getElementById('tipo');
+
+        emptyField.style.borderColor = '#c0392b';
+        emptyField.focus();
+        setTimeout(() => { emptyField.style.borderColor = ''; }, 2000);
+        return;
+      }
+
+      // Simula envío (aquí integra tu backend / Formspree / Netlify Forms)
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        success.style.display = 'block';
+        success.style.animation = 'fadeUp 0.6s ease forwards';
+      }, 1200);
+
+      // ── Para conectar con Formspree, descomenta y añade tu endpoint:
+      // fetch('https://formspree.io/f/TU_ID', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ nombre, email, tipo, mensaje: document.getElementById('mensaje').value })
+      // }).then(() => { form.style.display='none'; success.style.display='block'; });
+    }
+
+    // Resetea el color de error al escribir
+    document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(field => {
+      field.addEventListener('input', () => { field.style.borderColor = ''; });
+    });
+  </script>
+
+</body>
+</html>
